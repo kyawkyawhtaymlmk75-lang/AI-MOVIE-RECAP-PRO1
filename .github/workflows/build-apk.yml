@@ -21,6 +21,17 @@ jobs:
           channel: "stable"
           cache: true
 
+      - name: Ensure Android project files exist
+        working-directory: mobile_app
+        run: |
+          cp pubspec.yaml /tmp/pubspec.yaml
+          mkdir -p /tmp/lib
+          cp -r lib/. /tmp/lib/
+          flutter create --platforms=android .
+          cp /tmp/pubspec.yaml pubspec.yaml
+          mkdir -p lib
+          cp -r /tmp/lib/. lib/
+
       - name: Install dependencies
         working-directory: mobile_app
         run: flutter pub get
@@ -34,4 +45,3 @@ jobs:
         with:
           name: ai-movie-recap-pro-apk
           path: mobile_app/build/app/outputs/flutter-apk/app-release.apk
-          
