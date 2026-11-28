@@ -37,9 +37,6 @@ jobs:
           cp /tmp/pubspec.yaml pubspec.yaml
           mkdir -p lib
           cp -r /tmp/lib/. lib/
-          if [ -f android/gradle/wrapper/gradle-wrapper.properties ]; then
-            sed -i 's/gradle-[0-9.]*-/gradle-8.7-/g' android/gradle/wrapper/gradle-wrapper.properties
-          fi
 
       - name: Install dependencies
         working-directory: mobile_app
@@ -54,3 +51,4 @@ jobs:
         with:
           name: ai-movie-recap-pro-apk
           path: mobile_app/build/app/outputs/flutter-apk/app-release.apk
+          
