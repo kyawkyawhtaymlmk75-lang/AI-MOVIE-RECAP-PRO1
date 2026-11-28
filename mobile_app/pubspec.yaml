@@ -1,0 +1,19 @@
+name: ai_movie_recap_pro
+description: Flutter Android client for AI Movie Recap Pro (Myanmar voiceover, emotion timing, Burmese subtitles, chunk rendering).
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  file_picker: ^8.1.4
+  path_provider: ^2.1.5
+  open_filex: ^4.5.0
+
+flutter:
+  uses-material-design: true
+  
